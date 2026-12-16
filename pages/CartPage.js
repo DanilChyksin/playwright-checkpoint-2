@@ -5,8 +5,8 @@ export class CartPage {
 
   async addProduct(name) {
     // BEGIN
-    await this.page.locator('.card', { hasText: name }).click();
-    await this.page.waitForURL(/\/products\/\d+/);
+    const card = this.page.locator('.card', { hasText: name });
+    await card.getByRole('heading', { name }).click();
     await this.page.getByRole('button', { name: 'Add to cart' }).click();
     // END
   }
