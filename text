@@ -1,0 +1,35 @@
+for task 1
+import re
+from playwright.sync_api import Page, expect
+
+
+def test_example(page: Page) -> None:
+    page.goto("https://products-store.hexlet.app/")
+    page.get_by_role("link", name="Red Lipstick Red Lipstick The").get_by_role("button").click()
+    page.get_by_role("link", name="Cart", exact=True).click()
+    page.get_by_role("link", name="Red Lipstick 91 qty. 1 12.99").click()
+
+for task 2
+import re
+from playwright.sync_api import Page, expect
+
+
+def test_example(page: Page) -> None:
+    page.goto("https://products-store.hexlet.app/")
+    page.get_by_role("link", name="Cart", exact=True).click()
+    page.get_by_role("link", name="Continue shopping").click()
+
+for task 3
+import re
+from playwright.sync_api import Page, expect
+
+
+def test_example(page: Page) -> None:
+    page.goto("https://products-store.hexlet.app/")
+    page.get_by_role("link", name="Red Lipstick Red Lipstick The").get_by_role("button").click()
+    page.get_by_role("link", name="Cart", exact=True).click()
+    page.get_by_text("Hexlet StoreStoreCart1LanguageEnglishRussianSpanish").click()
+    page.locator("a:nth-child(16) > .card > .card-body > .d-flex > .btn").click()
+    page.get_by_role("link", name="Cart", exact=True).click()
+    page.get_by_role("link", name="Red Lipstick 91 qty. 1 12.99").get_by_role("button").click()
+    page.get_by_role("link", name="Apple 8 qty. 1 1.99$ Delete 1").click()
